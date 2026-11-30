@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloVoyage | Luxury International Travel & Curated Escapes</title>
+  <meta name="description" content="VeloVoyage offers bespoke international tours, curated luxury escapes, live currency pricing, day-by-day itineraries, and 24/7 travel concierge." />
+  <meta property="og:title" content="VeloVoyage | Luxury International Travel & Curated Escapes" />
+  <meta property="og:description" content="Discover 65+ international destinations with tailor-made itineraries, transparent multi-currency pricing, and instant concierge support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B132B'/%3E%3Cpath d='M7 13L14.5 23L25.5 9L15 15.5L7 13Z' fill='%2338BDF8' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='9' r='2.2' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              navy: '#1C2541',
+              teal: '#0EA5E9',
+              gold: '#F59E0B',
+              light: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased selection:bg-brand-teal selection:text-white overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Stylish Custom SVG Brand Logo: VeloVoyage -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-dark via-brand-navy to-brand-teal flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform duration-300">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.65"/>
+              <path d="M7 12.5L14.5 23L25.5 8.5L15 15.5L7 12.5Z" fill="#38BDF8" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="24" cy="9" r="2" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+              Velo<span class="text-brand-teal">Voyage</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-semibold mt-1">Global Escapes</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#destinations" class="hover:text-brand-teal transition-colors">Destinations</a>
+          <a href="#packages" class="hover:text-brand-teal transition-colors">Curated Tours</a>
+          <a href="#experience" class="hover:text-brand-teal transition-colors">Why Us</a>
+          <a href="#reviews" class="hover:text-brand-teal transition-colors">Stories</a>
+          <a href="#faq" class="hover:text-brand-teal transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Currency Selector & CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <label for="currency-select" class="sr-only">Select Currency</label>
+          <select id="currency-select" aria-label="Currency Switcher" class="px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 focus:outline-none focus:border-brand-teal cursor-pointer transition-colors">
+            <option value="USD">🇺🇸 USD ($)</option>
+            <option value="EUR">🇪🇺 EUR (€)</option>
+            <option value="GBP">🇬🇧 GBP (£)</option>
+            <option value="BDT">🇧🇩 BDT (৳)</option>
+          </select>
+
+          <button onclick="openBookingModal('Custom International Trip')" class="px-5 py-2.5 rounded-full bg-brand-dark text-white text-sm font-semibold hover:bg-brand-teal transition-all duration-300 shadow-md hover:shadow-sky-500/25">
+            Plan My Trip
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3">
+      <a href="#destinations" class="block py-2 text-sm font-medium text-slate-700 hover:text-brand-teal">Destinations</a>
+      <a href="#packages" class="block py-2 text-sm font-medium text-slate-700 hover:text-brand-teal">Curated Tours</a>
+      <a href="#experience" class="block py-2 text-sm font-medium text-slate-700 hover:text-brand-teal">Why Us</a>
+      <a href="#reviews" class="block py-2 text-sm font-medium text-slate-700 hover:text-brand-teal">Stories</a>
+      <a href="#faq" class="block py-2 text-sm font-medium text-slate-700 hover:text-brand-teal">FAQ</a>
+      <div class="pt-2 flex items-center justify-between">
+        <span class="text-xs font-semibold text-slate-500">Currency:</span>
+        <select id="currency-select-mobile" aria-label="Mobile Currency Switcher" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 border border-slate-200">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="BDT">BDT (৳)</option>
+        </select>
+      </div>
+      <button onclick="openBookingModal('Custom International Trip')" class="w-full mt-2 py-2.5 rounded-full bg-brand-dark text-white text-sm font-semibold">
+        Plan My Trip
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-brand-dark text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80"
+        data-fallback="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1920&q=80"
+        alt="Tropical coastline luxury travel"
+        class="w-full h-full object-cover opacity-35 scale-105 animate-slow-zoom"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/85 to-brand-dark/40"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl reveal">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wide text-sky-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+          <span>BEYOND BORDERS • 65+ COUNTRIES</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px]">Early-Bird Offer Active</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
+          Discover the World’s Most <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-amber-300">Extraordinary</span> Horizons.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+          Tailor-made international journeys crafted for effortless exploration. From Alpine retreats to turquoise island sanctuaries, VeloVoyage handles every flight, stay, and private tour.
+        </p>
+
+        <!-- Interactive Search & Style Filter Bar -->
+        <form id="hero-search-form" class="bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-2xl text-slate-800 grid grid-cols-1 sm:grid-cols-4 gap-3 max-w-4xl">
+          <div class="px-3 py-2 border-b sm:border-b-0 sm:border-r border-slate-200">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Destination</label>
+            <select id="search-region" class="w-full text-sm font-semibold text-slate-800 bg-transparent focus:outline-none mt-1">
+              <option value="all">All Regions</option>
+              <option value="europe">Europe</option>
+              <option value="asia">Asia & Islands</option>
+              <option value="middle-east">Middle East</option>
+            </select>
+          </div>
+          <div class="px-3 py-2 border-b sm:border-b-0 sm:border-r border-slate-200">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Travel Style</label>
+            <select id="search-style" class="w-full text-sm font-semibold text-slate-800 bg-transparent focus:outline-none mt-1">
+              <option value="all">All Styles</option>
+              <option value="luxury">Luxury Escape</option>
+              <option value="honeymoon">Honeymoon</option>
+              <option value="adventure">Adventure & Nature</option>
+            </select>
+          </div>
+          <div class="px-3 py-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Guests</label>
+            <select id="search-guests" class="w-full text-sm font-semibold text-slate-800 bg-transparent focus:outline-none mt-1">
+              <option value="2 Adults">2 Adults</option>
+              <option value="1 Solo Traveler">1 Solo Traveler</option>
+              <option value="Family (4 Guests)">Family (4 Guests)</option>
+              <option value="Group (6+ Guests)">Group (6+ Guests)</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-teal hover:bg-sky-600 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-500/30 flex items-center justify-center gap-2">
+            <span>Explore Trips</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </form>
+
+        <!-- Stats Strip -->
+        <div class="grid grid-cols-3 gap-6 max-w-lg mt-10 pt-8 border-t border-white/15">
+          <div>
+            <p class="text-2xl sm:text-3xl font-bold text-white">18k+</p>
+            <p class="text-xs text-slate-400 mt-0.5">Global Travelers</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-bold text-white">65+</p>
+            <p class="text-xs text-slate-400 mt-0.5">Destinations</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-bold text-amber-400">4.9★</p>
+            <p class="text-xs text-slate-400 mt-0.5">Verified Rating</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top International Destinations -->
+  <section id="destinations" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Iconic Horizons</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-2">Trending Destinations</h2>
+      </div>
+      <p class="text-slate-500 text-sm max-w-md mt-3 md:mt-0">
+        Handpicked global sanctuaries curated for architecture, coastal serenity, and authentic cultural immersion.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="group relative h-96 rounded-3xl overflow-hidden shadow-md cursor-pointer reveal" onclick="openBookingModal('Santorini, Greece')">
+        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80" alt="Santorini Greece" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent"></div>
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">Europe</span>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <h3 class="font-serif text-2xl font-bold">Santorini</h3>
+          <p class="text-xs text-slate-300 mt-1">Greece • Cliffside Suites & Sunset Cruises</p>
+        </div>
+      </div>
+
+      <div class="group relative h-96 rounded-3xl overflow-hidden shadow-md cursor-pointer reveal" onclick="openBookingModal('Kyoto, Japan')">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Kyoto Japan" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent"></div>
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">Asia</span>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <h3 class="font-serif text-2xl font-bold">Kyoto</h3>
+          <p class="text-xs text-slate-300 mt-1">Japan • Zen Temples & Private Tea Houses</p>
+        </div>
+      </div>
+
+      <div class="group relative h-96 rounded-3xl overflow-hidden shadow-md cursor-pointer reveal" onclick="openBookingModal('Swiss Alps, Switzerland')">
+        <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80" alt="Swiss Alps" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent"></div>
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">Europe</span>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <h3 class="font-serif text-2xl font-bold">Swiss Alps</h3>
+          <p class="text-xs text-slate-300 mt-1">Switzerland • Glacier Express & Chalets</p>
+        </div>
+      </div>
+
+      <div class="group relative h-96 rounded-3xl overflow-hidden shadow-md cursor-pointer reveal" onclick="openBookingModal('Baa Atoll, Maldives')">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80" alt="Maldives Overwater Villa" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent"></div>
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">Islands</span>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <h3 class="font-serif text-2xl font-bold">Maldives</h3>
+          <p class="text-xs text-slate-300 mt-1">Baa Atoll • Overwater Lagoon Villas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Tour Packages with Region Filter, Style Filter & Itinerary Modal -->
+  <section id="packages" class="py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Signature Itineraries</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-2">Curated Tour Packages</h2>
+        </div>
+
+        <!-- Region Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="package-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-brand-dark text-white transition-all">All Regions</button>
+          <button data-filter="europe" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Europe</button>
+          <button data-filter="asia" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Asia & Islands</button>
+          <button data-filter="middle-east" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Middle East</button>
+        </div>
+      </div>
+
+      <!-- Packages Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="packages-grid">
+        <!-- Package 1 -->
+        <article class="package-card bg-brand-light rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col reveal" data-region="europe" data-style="honeymoon" data-pkg-id="amalfi">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Amalfi Coast Italy" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/85 text-white text-xs font-semibold">7 Days / 6 Nights</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                <span>ITALY • AMALFI & ROME</span>
+                <span class="text-amber-500">★ 4.9 (142)</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-dark mb-2">Amalfi Coastal & Heritage Escape</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">Private yacht charter along Positano, boutique cliffside hotels, and VIP Vatican gallery access.</p>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-[11px] font-semibold">5★ Cliff Hotel</span>
+                <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold">Private Boat</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Visa Guide</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs text-slate-400 block">Starting from</span>
+                <span class="price-tag text-xl font-bold text-brand-dark" data-usd="2450">$2,450</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openItineraryModal('amalfi')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-brand-dark border border-slate-200 text-xs font-semibold transition-colors">
+                  Itinerary
+                </button>
+                <button onclick="openBookingModal('Amalfi Coastal & Heritage Escape')" class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-teal text-white text-xs font-semibold transition-colors">
+                  Reserve
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 2 -->
+        <article class="package-card bg-brand-light rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col reveal" data-region="asia" data-style="adventure" data-pkg-id="bali">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Bali Ubud Sanctuary" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/85 text-white text-xs font-semibold">6 Days / 5 Nights</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                <span>INDONESIA • UBUD & ULUWATU</span>
+                <span class="text-amber-500">★ 5.0 (218)</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-dark mb-2">Bali Jungle & Ocean Sanctuary</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">Private infinity pool villa in Ubud, sunrise Mount Batur trek, and sunset cliff dining in Uluwatu.</p>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-[11px] font-semibold">Pool Villa</span>
+                <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold">Sunrise Trek</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Airport VIP</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs text-slate-400 block">Starting from</span>
+                <span class="price-tag text-xl font-bold text-brand-dark" data-usd="1690">$1,690</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openItineraryModal('bali')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-brand-dark border border-slate-200 text-xs font-semibold transition-colors">
+                  Itinerary
+                </button>
+                <button onclick="openBookingModal('Bali Jungle & Ocean Sanctuary')" class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-teal text-white text-xs font-semibold transition-colors">
+                  Reserve
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Package 3 -->
+        <article class="package-card bg-brand-light rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col reveal" data-region="middle-east" data-style="luxury" data-pkg-id="dubai">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Dubai Desert & Skyline" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/85 text-white text-xs font-semibold">5 Days / 4 Nights</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                <span>UAE • DUBAI & DESERT RESERVE</span>
+                <span class="text-amber-500">★ 4.9 (189)</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-dark mb-2">Dubai Skyline & Royal Desert</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">5-star Downtown stay, private desert dune conservation safari, and sunset marina cruise.</p>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-[11px] font-semibold">Downtown 5★</span>
+                <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold">Desert Camp</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Yacht Cruise</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs text-slate-400 block">Starting from</span>
+                <span class="price-tag text-xl font-bold text-brand-dark" data-usd="1890">$1,890</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openItineraryModal('dubai')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-brand-dark border border-slate-200 text-xs font-semibold transition-colors">
+                  Itinerary
+                </button>
+                <button onclick="openBookingModal('Dubai Skyline & Royal Desert')" class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-teal text-white text-xs font-semibold transition-colors">
+                  Reserve
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="no-packages-msg" class="hidden text-center py-12 bg-brand-light rounded-3xl border border-dashed border-slate-300 mt-6">
+        <p class="text-slate-600 font-semibold text-sm">No curated package matches that exact combination right now.</p>
+        <button onclick="resetAllFilters()" class="mt-3 px-4 py-2 rounded-full bg-brand-dark text-white text-xs font-semibold hover:bg-brand-teal transition-colors">
+          Show All Packages
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose VeloVoyage -->
+  <section id="experience" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Seamless Precision</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-2">Designed for Effortless Travel</h2>
+      <p class="text-sm text-slate-500 mt-3">Every itinerary is backed by 24/7 concierge support, vetted luxury stays, and transparent pricing.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow reveal">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-brand-teal flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-brand-dark mb-2">Tailor-Made Itineraries</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">No rigid group schedules. Every route, hotel, and excursion is customized to your pace and preferences.</p>
+      </div>
+
+      <div class="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow reveal">
+        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-gold flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-brand-dark mb-2">Visa & Flight Assistance</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">End-to-end documentation guidance, priority airport transfers, and flexible booking protection worldwide.</p>
+      </div>
+
+      <div class="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow reveal">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-brand-dark mb-2">24/7 Live Trip Concierge</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Dedicated travel specialists available anytime via WhatsApp or call throughout your international journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traveler Reviews -->
+  <section id="reviews" class="py-20 bg-brand-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Verified Stories</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Loved by Global Explorers</h2>
+        </div>
+        <p class="text-sm text-slate-400 mt-2 md:mt-0">Real experiences from travelers across Europe, Asia, and North America.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm reveal">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-6">"VeloVoyage planned our 10-day Switzerland and Italy honeymoon without a single hiccup. Every train pass and cliffside hotel was seamless."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-teal/30 flex items-center justify-center font-bold text-sky-300 text-sm">AR</div>
+            <div>
+              <p class="text-sm font-semibold">Amelia & Ryan</p>
+              <p class="text-xs text-slate-400">London, UK</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm reveal">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-6">"The Kyoto private cultural tour was unforgettable. Having a local concierge on WhatsApp made navigating Japan completely stress-free."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-500/30 flex items-center justify-center font-bold text-amber-300 text-sm">DK</div>
+            <div>
+              <p class="text-sm font-semibold">Daniel Kim</p>
+              <p class="text-xs text-slate-400">Toronto, Canada</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm reveal">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-6">"Transparent pricing and genuinely 5-star resort picks in Maldives. Already booking our next family winter escape with VeloVoyage."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/30 flex items-center justify-center font-bold text-emerald-300 text-sm">SN</div>
+            <div>
+              <p class="text-sm font-semibold">Sophia N.</p>
+              <p class="text-xs text-slate-400">Dubai, UAE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Accordion -->
+  <section id="faq" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Travel Clarity</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-2">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-4 reveal" id="faq-container">
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-brand-dark text-sm sm:text-base">
+          <span>Can I customize any international tour package?</span>
+          <span class="faq-icon text-brand-teal text-xl font-bold transition-transform">+</span>
+        </button>
+        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+          Yes. Every VeloVoyage itinerary can be tailored around your travel dates, preferred airline class, hotel tier, and private activities.
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-brand-dark text-sm sm:text-base">
+          <span>Do you assist with tourist visas and travel insurance?</span>
+          <span class="faq-icon text-brand-teal text-xl font-bold transition-transform">+</span>
+        </button>
+        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+          Absolutely. Our travel desk provides complete embassy documentation checklists, confirmed hotel/flight vouchers, and comprehensive travel insurance options.
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-brand-dark text-sm sm:text-base">
+          <span>What is your rescheduling and cancellation policy?</span>
+          <span class="faq-icon text-brand-teal text-xl font-bold transition-transform">+</span>
+        </button>
+        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+          Most curated packages offer free date modification up to 21 days prior to departure, with clear terms outlined before confirmation.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter & Footer -->
+  <footer class="bg-brand-dark text-slate-300 pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-r from-brand-navy to-sky-900 p-8 sm:p-12 mb-14 flex flex-col lg:flex-row items-center justify-between gap-6 border border-white/10">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Ready for Your Next Global Escape?</h3>
+          <p class="text-sm text-sky-200 mt-2">Get seasonal luxury flight deals and private itinerary inspiration straight to your inbox.</p>
+        </div>
+        <form id="newsletter-form" class="flex w-full lg:w-auto gap-2">
+          <input type="email" required placeholder="Enter your email" class="w-full sm:w-72 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:border-sky-400" />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-brand-teal hover:bg-sky-400 text-brand-dark font-bold text-sm transition-colors whitespace-nowrap">
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-navy to-brand-teal flex items-center justify-center shadow-md">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.65"/>
+                <path d="M7 12.5L14.5 23L25.5 8.5L15 15.5L7 12.5Z" fill="#38BDF8" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="24" cy="9" r="2" fill="#F59E0B"/>
+              </svg>
+            </div>
+            <span class="text-xl font-bold text-white">Velo<span class="text-brand-teal">Voyage</span></span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+            International luxury travel & bespoke tour curation. Crafting seamless journeys across 65+ destinations worldwide.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#destinations" class="hover:text-white transition-colors">Destinations</a></li>
+            <li><a href="#packages" class="hover:text-white transition-colors">Tour Packages</a></li>
+            <li><a href="#experience" class="hover:text-white transition-colors">Why VeloVoyage</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">Travel FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Contact Concierge</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>concierge@velovoyage.com</li>
+            <li>+1 (800) 555-0194</li>
+            <li>24/7 Global WhatsApp Desk</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 VeloVoyage International Travel. All rights reserved.</p>
+        <p>Crafted for modern explorers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Day-by-Day Itinerary Modal -->
+  <div id="itinerary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-dark/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl relative animate-modal-in max-h-[90vh] overflow-y-auto">
+      <button onclick="closeItineraryModal()" aria-label="Close itinerary" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">Sample Day-by-Day Plan</span>
+      <h3 id="itin-title" class="font-serif text-2xl font-bold text-brand-dark mt-1"></h3>
+      <p id="itin-subtitle" class="text-xs text-slate-500 mt-1 mb-5"></p>
+
+      <div id="itin-days" class="space-y-3 mb-6"></div>
+
+      <button id="itin-reserve-btn" class="w-full py-3 rounded-xl bg-brand-dark hover:bg-brand-teal text-white font-semibold text-sm transition-colors">
+        Reserve This Package
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Trip Inquiry Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-dark/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative animate-modal-in">
+      <button onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">Concierge Request</span>
+      <h3 class="font-serif text-2xl font-bold text-brand-dark mt-1 mb-4">Plan Your Journey</h3>
+
+      <form id="modal-booking-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Selected Destination / Package</label>
+          <input type="text" id="modal-package-name" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-sm font-semibold text-brand-dark border border-slate-200" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+          <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-teal" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+            <input type="email" required placeholder="you@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-teal" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Preferred Month</label>
+            <input type="month" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-teal" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-dark hover:bg-brand-teal text-white font-semibold text-sm transition-colors shadow-lg">
+          Send Inquiry
+        </button>
+      </form>
+      <div id="modal-success" class="hidden text-center py-6">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-xl font-bold">✓</div>
+        <h4 class="font-bold text-brand-dark text-lg">Inquiry Received!</h4>
+        <p class="text-sm text-slate-500 mt-1">A VeloVoyage travel specialist will reach out within 2 hours with your custom itinerary.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
